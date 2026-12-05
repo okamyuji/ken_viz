@@ -72,7 +72,7 @@ Infrastructure (Drift DB / ML Kit / Parsers)
 | Riverpod Provider直接利用 | コード生成（riverpod_generator）は未使用。手動Provider定義 |
 | Strategy + Factory パターン（パーサー） | フォーマット追加が容易 |
 | 保存時ItemMatcher再マッチング | OCRのmatchedItemCode欠落時にも一貫したitemCodeを保証 |
-| OCRモデルの同梱 | iOSは`ios/Runner/JapaneseOCRResources.bundle`と`LatinOCRResources.bundle`をCopy Bundle Resourcesで、Androidは`com.google.mlkit:text-recognition-japanese`をアプリの依存で入れる。プラグインは日本語モデルを同梱しない。iOSのバンドルは`d-date/google-mlkit-swiftpm`のリリース資産（pbxprojの`exactVersion`と同じ版）から取るので、その版を上げるときはバンドルも同じ版に替える。アプリはLatinの認識器を作らないが、プラグインのREADMEがLatinバンドルの追加を求めているので残す。Androidのreleaseは`android/app/proguard-rules.pro`と`android.enableR8.fullMode=false`がないとR8で落ちる、または認識器の生成でNPEになる |
+| OCRモデルの同梱 | iOSは`ios/Runner/JapaneseOCRResources.bundle`と`LatinOCRResources.bundle`をCopy Bundle Resourcesで、Androidは`com.google.mlkit:text-recognition-japanese`をアプリの依存で入れる。プラグインは日本語モデルを同梱しない。iOSのバンドルは`d-date/google-mlkit-swiftpm`のリリース資産（pbxprojの`exactVersion`と同じ版）から取るので、その版を上げるときはバンドルも同じ版に替える。アプリはLatinの認識器を作らないが、プラグインのREADMEがLatinバンドルの追加を求めているので残す。Androidのreleaseは`android/app/proguard-rules.pro`がないと、R8がビルドを止めるか、`processImage`でNPEになる |
 
 ---
 

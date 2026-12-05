@@ -672,7 +672,8 @@ class NoNetworkHttpOverrides extends HttpOverrides {
   }
 }
 
-// ML Kitのモデルはアプリに同梱するので、OCRに通信の例外は要らない
+// 実装（lib/main.dart）は dl.google.com、storage.googleapis.com、firebaseml.googleapis.com だけを通す。
+// モデルはアプリに同梱しているので、OCRはこの3ホストへの通信がなくても動く
 ```
 
 ---
