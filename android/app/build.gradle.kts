@@ -44,3 +44,8 @@ kotlin {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
+
+dependencies {
+    // google_mlkit_text_recognition only compiles against non-Latin models; the app must ship the Japanese one.
+    implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
+}
