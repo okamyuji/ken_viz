@@ -72,7 +72,7 @@ Infrastructure (Drift DB / ML Kit / Parsers)
 | Riverpod Provider直接利用 | コード生成（riverpod_generator）は未使用。手動Provider定義 |
 | Strategy + Factory パターン（パーサー） | フォーマット追加が容易 |
 | 保存時ItemMatcher再マッチング | OCRのmatchedItemCode欠落時にも一貫したitemCodeを保証 |
-| OCRモデルの同梱 | iOSは`ios/Runner/JapaneseOCRResources.bundle`と`LatinOCRResources.bundle`をCopy Bundle Resourcesで、Androidは`com.google.mlkit:text-recognition-japanese`をアプリの依存で入れる。プラグインは日本語モデルを同梱しない。iOSのバンドルは`d-date/google-mlkit-swiftpm`のリリース資産（pbxprojの`exactVersion`と同じ版）から取るので、その版を上げるときはバンドルも同じ版に替える |
+| OCRモデルの同梱 | iOSは`ios/Runner/JapaneseOCRResources.bundle`と`LatinOCRResources.bundle`をCopy Bundle Resourcesで、Androidは`com.google.mlkit:text-recognition-japanese`をアプリの依存で入れる。プラグインは日本語モデルを同梱しない。iOSのバンドルは`d-date/google-mlkit-swiftpm`のリリース資産（pbxprojの`exactVersion`と同じ版）から取るので、その版を上げるときはバンドルも同じ版に替える。アプリはLatinの認識器を作らないが、プラグインのREADMEがLatinバンドルの追加を求めているので残す。Androidのreleaseは`android/app/proguard-rules.pro`と`android.enableR8.fullMode=false`がないとR8で落ちる、または認識器の生成でNPEになる |
 
 ---
 
@@ -107,7 +107,7 @@ lib/
 │   ├── ocr/
 │   │   ├── ocr_engine.dart                      # OCR抽象IF
 │   │   ├── mlkit_ocr_engine.dart                # ML Kit実装
-│   │   └── ocr_model_service.dart               # モデルDL管理
+│   │   └── ocr_model_service.dart               # 同梱モデルのウォームアップ
 │   ├── parsers/
 │   │   ├── parser_strategy.dart                 # Strategy IF + OcrTextResult
 │   │   ├── parser_factory.dart                  # フォーマット自動判定
@@ -132,7 +132,7 @@ lib/
         ├── history_list_page.dart               # 健診履歴（スワイプ削除対応）
         ├── checkup_detail_page.dart             # 全項目一覧
         ├── chart_detail_page.dart               # fl_chart トレンドグラフ
-        ├── model_download_page.dart             # OCRモデルDL画面
+        ├── model_download_page.dart             # OCRモデルの準備画面
         ├── settings_page.dart                   # 設定
         ├── lock_page.dart                       # アプリロック
         └── share_page.dart                      # 共有

@@ -672,7 +672,7 @@ class NoNetworkHttpOverrides extends HttpOverrides {
   }
 }
 
-// ※ ML Kitモデルの初回DLのみ例外として許可する設計を別途検討
+// ML Kitのモデルはアプリに同梱するので、OCRに通信の例外は要らない
 ```
 
 ---
