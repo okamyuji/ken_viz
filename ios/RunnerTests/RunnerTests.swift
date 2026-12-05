@@ -4,9 +4,9 @@ import XCTest
 
 class RunnerTests: XCTestCase {
 
-  func testExample() {
-    // If you add code to the Runner application, consider adding tests here.
-    // See https://developer.apple.com/documentation/xctest for more information about using XCTest.
+  // The plugin falls back to Latin-only OCR without an error when this class is not linked.
+  func testJapaneseTextRecognitionModelIsLinked() {
+    XCTAssertNotNil(NSClassFromString("MLKJapaneseTextRecognizerOptions"))
   }
 
 }
