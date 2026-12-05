@@ -14,7 +14,7 @@
 
 | 原則 | 説明 |
 |---|---|
-| Privacy by Design | 全処理をオンデバイスで完結。ネットワーク通信レイヤーを持たない |
+| Privacy by Design | 全処理をオンデバイスで完結。アプリはネットワーク通信レイヤーを持たない。ML Kit SDKはAPIの指標をGoogleへ送り、更新を受け取る |
 | Clean Architecture | Presentation / Application / Domain / Infrastructure の4層分離 |
 | Testability First | 各層の依存を抽象化し、単体テスト・Widgetテストを容易にする |
 | Progressive Enhancement | OCRフォーマット対応をプラグイン方式で段階追加可能にする |
