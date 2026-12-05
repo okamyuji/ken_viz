@@ -32,9 +32,9 @@ use_modular_headers!
 
 target 'Runner' do
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
-
-  # 日本語テキスト認識モデル（デフォルトはLatinのみ）
-  pod 'GoogleMLKit/TextRecognitionJapanese', '~> 9.0.0'
+  # 日本語テキスト認識のコードは Runner の Swift Package（google-mlkit-swiftpm）で、モデルは
+  # Runner/*OCRResources.bundle の Copy Bundle Resources で入れる。ここで pod を足すと、
+  # SwiftPM 版の google_mlkit_text_recognition とモジュールが重複する。
 
   target 'RunnerTests' do
     inherit! :search_paths

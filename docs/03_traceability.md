@@ -45,7 +45,7 @@
 | NFR-SEC-02 | ネットワーク通信禁止 | NoNetworkHttpOverrides | §7.3 ネットワーク遮断 | 統合テスト(HTTP呼出で例外確認) |
 | NFR-SEC-03 | アプリロック | AppLockService, local_auth | §7.1 アプリロック | 統合テスト(認証フロー) |
 | NFR-SEC-04 | データ暗号化 | EncryptionService, flutter_secure_storage | §7.2 データ暗号化戦略 | 単体テスト(暗号化/復号) |
-| NFR-SEC-05 | アナリティクス禁止 | 外部SDKを一切含めない設計方針 | §1.1 アーキテクチャ原則 | 依存関係レビュー(pubspec.yaml) |
+| NFR-SEC-05 | アナリティクス禁止 | 解析用の外部SDKを含めない設計方針（ML Kit SDKの指標送信は要求書の例外） | §1.1 アーキテクチャ原則 | 依存関係レビュー(pubspec.yaml) |
 
 ### 3.2 パフォーマンス
 
@@ -155,7 +155,6 @@
 | CSVエクスポート (Could) | 設計未着手 | Phase 5以降で設計追加 |
 | 性別・年齢別基準値 | マスターデータに構造はあるが初期データ未整備 | Phase 5でマスターデータ拡充 |
 | Isarのスキーママイグレーション戦略 | 方針未決定 | Phase 0で詳細設計 |
-| ML Kitモデル初回DLの例外的ネットワーク許可 | NoNetworkHttpOverridesとの整合性未解決 | Phase 1で設計 |
 
 ### 8.2 リスク要件との対応
 

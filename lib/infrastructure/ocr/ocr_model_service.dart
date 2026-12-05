@@ -9,16 +9,15 @@ import 'package:path_provider/path_provider.dart';
 
 /// ML Kit 日本語テキスト認識モデルの準備状態を管理する
 ///
-/// google_mlkit_text_recognition 0.14.0 では ModelManager が
-/// TextRecognizer に公開されていないため、ダミー画像による
-/// ウォームアップで初回モデルDLをトリガーする。
+/// モデルはアプリに同梱している（iOSは資源バンドル、Androidは
+/// text-recognition-japanese）。ダミー画像で認識器を一度動かし、
+/// 使える状態かを確かめる。
 class OcrModelService {
   TextRecognizer? _recognizer;
 
   /// モデルが使用可能か確認・準備する
   ///
-  /// 小さな白画像で processImage を実行し、成功すればモデルDL済み。
-  /// 初回はモデルDLが走るため時間がかかる場合がある。
+  /// 小さな白画像で processImage を実行し、成功すれば使用可能。
   Future<bool> ensureModelReady() async {
     _recognizer ??= TextRecognizer(script: TextRecognitionScript.japanese);
     try {

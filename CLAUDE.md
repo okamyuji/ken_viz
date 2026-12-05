@@ -7,7 +7,7 @@
 
 ## 1. プロジェクト概要
 
-KenViz（健Viz）は、健康診断結果をスマートフォンのカメラで撮影し、OCRで読み取り、ローカルのみでデータを保存・可視化するFlutterアプリ。外部通信は一切行わない（Privacy by Design）。
+KenViz（健Viz）は、健康診断結果をスマートフォンのカメラで撮影し、OCRで読み取り、ローカルのみでデータを保存・可視化するFlutterアプリ。アプリのコードは外部と通信しない（Privacy by Design）。ML Kit SDKだけはAPIの指標をGoogleへ送り、更新を受け取る。
 
 ### コアコンセプト
 
@@ -25,7 +25,7 @@ KenViz（健Viz）は、健康診断結果をスマートフォンのカメラ�
 | Flutter | 3.50.0 (fvm固定) | UIフレームワーク |
 | flutter_riverpod | ^3.3.1 | 状態管理（Provider直接利用、コード生成なし） |
 | Drift + sqlite3_flutter_libs | ^2.32.0 | ローカルDB（Isarから移行済み） |
-| google_mlkit_text_recognition | ^0.15.1 | オンデバイスOCR（日本語対応） |
+| google_mlkit_text_recognition | ^1.0.3 | オンデバイスOCR（日本語対応） |
 | fl_chart | ^0.70.2 | チャート描画 |
 | go_router | ^17.1.0 | ナビゲーション |
 | image_picker + image | ^1.1.0 / ^4.5.0 | カメラ撮影・画像前処理 |
@@ -72,7 +72,7 @@ Infrastructure (Drift DB / ML Kit / Parsers)
 | Riverpod Provider直接利用 | コード生成（riverpod_generator）は未使用。手動Provider定義 |
 | Strategy + Factory パターン（パーサー） | フォーマット追加が容易 |
 | 保存時ItemMatcher再マッチング | OCRのmatchedItemCode欠落時にも一貫したitemCodeを保証 |
-| ML Kit初回モデルDL | 専用のモデルDL画面（model_download_page）で対応 |
+| OCRモデルの同梱 | iOSは`ios/Runner/JapaneseOCRResources.bundle`と`LatinOCRResources.bundle`をCopy Bundle Resourcesで、Androidは`com.google.mlkit:text-recognition-japanese`をアプリの依存で入れる。プラグインは日本語モデルを同梱しない。iOSのバンドルは`d-date/google-mlkit-swiftpm`のリリース資産（pbxprojの`exactVersion`と同じ版）から取るので、その版を上げるときはバンドルも同じ版に替える。アプリはLatinの認識器を作らないが、プラグインのREADMEがLatinバンドルの追加を求めているので残す。Androidのreleaseは`android/app/proguard-rules.pro`がないと、R8がビルドを止めるか、`processImage`でNPEになる |
 
 ---
 
@@ -107,7 +107,7 @@ lib/
 │   ├── ocr/
 │   │   ├── ocr_engine.dart                      # OCR抽象IF
 │   │   ├── mlkit_ocr_engine.dart                # ML Kit実装
-│   │   └── ocr_model_service.dart               # モデルDL管理
+│   │   └── ocr_model_service.dart               # 同梱モデルのウォームアップ
 │   ├── parsers/
 │   │   ├── parser_strategy.dart                 # Strategy IF + OcrTextResult
 │   │   ├── parser_factory.dart                  # フォーマット自動判定
@@ -132,7 +132,7 @@ lib/
         ├── history_list_page.dart               # 健診履歴（スワイプ削除対応）
         ├── checkup_detail_page.dart             # 全項目一覧
         ├── chart_detail_page.dart               # fl_chart トレンドグラフ
-        ├── model_download_page.dart             # OCRモデルDL画面
+        ├── model_download_page.dart             # OCRモデルの準備画面
         ├── settings_page.dart                   # 設定
         ├── lock_page.dart                       # アプリロック
         └── share_page.dart                      # 共有
@@ -180,6 +180,8 @@ fvm flutter build ipa --export-method development
 | `test/presentation/lock_page_test.dart` | 認証エラーメッセージの選択（`authErrorMessage`） |
 | `test/presentation/manual_input_page_test.dart` | 手動入力Widget |
 | `test/presentation/settings_page_test.dart` | 設定画面Widget |
+| `integration_test/ocr_japanese_test.dart` | 日本語の認識器で画像を処理できる（iOSシミュレータとAndroidエミュレータで実行） |
+| `ios/RunnerTests/RunnerTests.swift` | 日本語モデルのリンク、OCR資源バンドルの同梱、日本語の認識器の生成 |
 
 ---
 
@@ -207,7 +209,7 @@ fvm flutter build ipa --export-method development
 
 | 課題 | 対応方針 |
 | ---- | ------ |
-| ML Kit初回モデルDL時のネットワーク許可 | model_download_page で明示的にDL後、通常使用時はオフライン |
+| model_download_page と main.dart の通信許可 | モデルは同梱済みで、ダウンロードの流れはウォームアップだけを行う |
 | `image`パッケージの前処理パフォーマンス | 重い場合は`compute()`でIsolateに逃がす |
 | 検査項目マスタの網羅性 | 実際の健診結果でテストし、不足エイリアスを追加 |
 | 同一checkup重複取り込み | 上書き保存ダイアログ + 履歴スワイプ削除で対応済み |

@@ -18,3 +18,27 @@ jobs:
 
   security:
     uses: okamyuji/reusable-workflows/.github/workflows/security-scan.yml@v1
+
+  # The shared workflow builds only a debug APK, so R8 (release only) never runs there
+  android-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: "3.50.0"
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: flutter build apk --release
+      # The build passes without the ML Kit keep rule, yet processImage then throws an NPE at runtime
+      - run: grep -q 'keep class com.google.mlkit' build/app/outputs/mapping/release/configuration.txt

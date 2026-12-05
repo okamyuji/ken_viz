@@ -14,7 +14,7 @@
 
 | 原則 | 説明 |
 |---|---|
-| Privacy by Design | 全処理をオンデバイスで完結。ネットワーク通信レイヤーを持たない |
+| Privacy by Design | 全処理をオンデバイスで完結。アプリはネットワーク通信レイヤーを持たない。ML Kit SDKはAPIの指標をGoogleへ送り、更新を受け取る |
 | Clean Architecture | Presentation / Application / Domain / Infrastructure の4層分離 |
 | Testability First | 各層の依存を抽象化し、単体テスト・Widgetテストを容易にする |
 | Progressive Enhancement | OCRフォーマット対応をプラグイン方式で段階追加可能にする |
@@ -672,7 +672,8 @@ class NoNetworkHttpOverrides extends HttpOverrides {
   }
 }
 
-// ※ ML Kitモデルの初回DLのみ例外として許可する設計を別途検討
+// 実装（lib/main.dart）は dl.google.com、storage.googleapis.com、firebaseml.googleapis.com だけを通す。
+// モデルはアプリに同梱しているので、OCRはこの3ホストへの通信がなくても動く
 ```
 
 ---
