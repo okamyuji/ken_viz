@@ -40,3 +40,5 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: dart run build_runner build --delete-conflicting-outputs
       - run: flutter build apk --release
+      # The build passes without the ML Kit keep rule, yet processImage then throws an NPE at runtime
+      - run: grep -q 'keep class com.google.mlkit' build/app/outputs/mapping/release/configuration.txt
